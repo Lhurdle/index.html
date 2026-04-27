@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MsLawyerLady™ — 60 Day Content Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d0d0d;--ink2:#3a3a3a;--ink3:#7a7a7a;
+  --gold:#c9a84c;--gold-l:#fdf6e3;
+  --plum:#1e0a2e;--plum-m:#3d1f52;--plum-s:#7a5c8a;
+  --cream:#fdfaf5;--cream2:#f5f0e8;--cream3:#ede5d8;
+  --phase1:#1e5c3a;--phase2:#8b3a3a;--phase3:#1a3a5c;
+  --r:12px;--rs:8px;
+}
+body{font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}
+.wrap{max-width:960px;margin:0 auto;padding:20px}
+
+/* SHARE BANNER */
+.share-banner{background:var(--plum-m);border-radius:var(--rs);padding:10px 16px;margin-bottom:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,0.85)}
+.share-banner svg{flex-shrink:0;opacity:0.7}
+.share-banner strong{color:#e8c8ff}
+
+/* HEADER */
+.header{background:var(--plum);border-radius:var(--r);padding:24px 28px;margin-bottom:16px}
+.header h1{font-size:26px;color:#fff}
+.header .sub{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+.meta{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.mp{padding:4px 14px;border-radius:20px;font-size:11px;font-weight:500}
+.mp-t{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.mp-i{background:rgba(131,58,180,0.3);color:#e8c8ff;border:1px solid rgba(131,58,180,0.4)}
+.mp-f{background:rgba(24,119,242,0.2);color:#a8c8ff;border:1px solid rgba(24,119,242,0.3)}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#fff;border-radius:var(--rs);padding:14px;text-align:center;border:0.5px solid rgba(0,0,0,0.07)}
+.stat-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:28px;color:var(--gold)}
+.stat-l{font-size:11px;color:var(--ink3);margin-top:2px}
+
+/* TOOLBAR */
+.toolbar{background:#fff;border-radius:var(--r);padding:14px 16px;margin-bottom:16px;border:0.5px solid rgba(0,0,0,0.07);display:flex;flex-direction:column;gap:10px}
+.toolbar-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:200px;position:relative}
+.search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);opacity:0.4;pointer-events:none}
+#searchInput{width:100%;padding:8px 10px 8px 32px;border-radius:20px;border:1.5px solid var(--cream3);font-size:12px;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);outline:none;transition:border-color 0.2s}
+#searchInput:focus{border-color:var(--gold)}
+#searchInput::placeholder{color:var(--ink3)}
+.fsel{padding:7px 12px;border-radius:20px;border:1.5px solid var(--cream3);font-size:12px;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink2);outline:none;cursor:pointer;transition:border-color 0.2s}
+.fsel:focus{border-color:var(--gold)}
+.tbtn{padding:7px 14px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1.5px solid;transition:all 0.2s;display:flex;align-items:center;gap:5px;white-space:nowrap;text-decoration:none}
+.tbtn-export{border-color:var(--phase1);color:var(--phase1);background:transparent}
+.tbtn-export:hover{background:var(--phase1);color:#fff}
+.tbtn-print{border-color:var(--ink3);color:var(--ink3);background:transparent}
+.tbtn-print:hover{background:var(--ink3);color:#fff}
+.tbtn-share{border-color:var(--plum-s);color:var(--plum-s);background:transparent}
+.tbtn-share:hover{background:var(--plum-s);color:#fff}
+.results-count{font-size:11px;color:var(--ink3);white-space:nowrap}
+
+/* NAV */
+.nav{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.nb{padding:8px 20px;border-radius:20px;border:1.5px solid;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.2s;background:transparent}
+.nb-all{border-color:var(--gold);color:var(--gold)}
+.nb-all.act,.nb-all:hover{background:var(--gold);color:#fff}
+.nb-1{border-color:var(--phase1);color:var(--phase1)}
+.nb-1.act,.nb-1:hover{background:var(--phase1);color:#fff}
+.nb-2{border-color:var(--phase2);color:var(--phase2)}
+.nb-2.act,.nb-2:hover{background:var(--phase2);color:#fff}
+.nb-3{border-color:var(--phase3);color:var(--phase3)}
+.nb-3.act,.nb-3:hover{background:var(--phase3);color:#fff}
+
+/* PHASE HEADERS */
+.ph{border-radius:var(--r);padding:16px 20px;margin-bottom:14px;color:#fff}
+.ph-1{background:linear-gradient(135deg,#0d2b1a,#1e5c3a)}
+.ph-2{background:linear-gradient(135deg,#2b0d0d,#8b3a3a)}
+.ph-3{background:linear-gradient(135deg,#0d1a2b,#1a3a5c)}
+.ph-title{font-size:20px;font-family:'Cormorant Garamond',Georgia,serif;margin-bottom:4px}
+.ph-sub{font-size:12px;opacity:0.8;line-height:1.6}
+
+/* WEEK */
+.wk{margin-bottom:20px}
+.wk-label{font-size:12px;font-weight:500;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;padding-left:10px;border-left:3px solid var(--gold)}
+
+/* DAY CARDS */
+.dc{background:#fff;border:0.5px solid rgba(0,0,0,0.08);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+.dh{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:0.5px solid rgba(0,0,0,0.06);cursor:pointer}
+.dn{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--gold);min-width:32px}
+.dd{font-size:11px;color:var(--ink3)}
+.dt{font-size:14px;font-weight:500;flex:1}
+.pb-row{display:flex;gap:4px}
+.pb{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:500}
+.pb-t{background:#f0f0f0;color:#000}
+.pb-i{background:#f5eeff;color:#833ab4}
+.pb-b{background:var(--gold-l);color:#8a6a00}
+.pt{padding:2px 8px;border-radius:20px;font-size:10px;background:var(--cream2);color:var(--ink2)}
+.ei{font-size:12px;color:var(--ink3);transition:transform 0.2s}
+
+/* POST BODY */
+.db{display:none;padding:16px;background:var(--cream2)}
+.db.open{display:block}
+.hook-box{background:var(--plum);border-radius:var(--rs);padding:14px;margin-bottom:12px;position:relative}
+.hook-lbl{font-size:10px;color:rgba(255,255,255,0.5);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.hook-txt{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;color:#fff;font-style:italic;line-height:1.4;padding-right:60px}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.cb{background:#fff;border-radius:var(--rs);padding:12px;border:0.5px solid rgba(0,0,0,0.07)}
+.cb-l{font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+.cb-t{font-size:12px;line-height:1.7;color:var(--ink2)}
+.cap-box{background:#fff;border-radius:var(--rs);padding:12px;border:0.5px solid rgba(0,0,0,0.07);margin-bottom:10px;white-space:pre-line;font-size:12px;line-height:1.8;color:var(--ink2);position:relative;padding-right:90px}
+.cta-row{display:flex;align-items:center;gap:8px;padding:10px;background:var(--gold-l);border-radius:var(--rs);border:1px solid rgba(201,168,76,0.2);margin-bottom:8px}
+.cta-l{font-size:10px;color:var(--gold);font-weight:500;letter-spacing:1px;text-transform:uppercase}
+.cta-w{font-size:14px;font-weight:500;background:#fff;padding:4px 12px;border-radius:20px;border:1px solid rgba(201,168,76,0.3)}
+.htags{font-size:11px;color:var(--plum-s);line-height:1.8;margin-bottom:8px;position:relative;padding-right:90px}
+.times{display:flex;gap:8px;flex-wrap:wrap}
+.tc{padding:4px 12px;border-radius:20px;font-size:11px;background:var(--cream2);color:var(--ink2)}
+
+/* COPY BUTTONS */
+.copy-btn{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:500;cursor:pointer;border:1px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.1);color:#fff;font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap}
+.copy-btn:hover{background:rgba(255,255,255,0.25)}
+.copy-btn.copied{background:rgba(255,255,255,0.3);border-color:rgba(255,255,255,0.6)}
+.copy-btn-dark{position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:500;cursor:pointer;border:1px solid rgba(0,0,0,0.12);background:var(--cream2);color:var(--ink3);font-family:'DM Sans',sans-serif;transition:all 0.2s;white-space:nowrap}
+.copy-btn-dark:hover{background:var(--cream3);color:var(--ink2)}
+.copy-btn-dark.copied{background:var(--gold-l);border-color:var(--gold);color:#8a6a00}
+.copy-all-row{display:flex;justify-content:flex-end;margin-top:10px;padding-top:10px;border-top:0.5px solid rgba(0,0,0,0.06)}
+.copy-all-btn{padding:6px 16px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1.5px solid var(--gold);color:var(--gold);background:transparent;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.copy-all-btn:hover{background:var(--gold);color:#fff}
+.copy-all-btn.copied{background:var(--gold);color:#fff}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:40px 20px;color:var(--ink3);font-size:14px}
+.no-results strong{display:block;font-size:18px;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink2);margin-bottom:8px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--plum);color:#fff;padding:8px 20px;border-radius:20px;font-size:12px;opacity:0;transition:all 0.3s;pointer-events:none;z-index:9999;white-space:nowrap}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .cgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .dh{flex-wrap:wrap}
+  .dt{min-width:100%}
+  .toolbar-row{flex-direction:column;align-items:stretch}
+  .search-wrap{min-width:unset}
+}
+
+/* PRINT STYLES */
+@media print {
+  .no-print{display:none !important}
+  .toolbar{display:none !important}
+  .nav{display:none !important}
+  .share-banner{display:none !important}
+  .dc{break-inside:avoid;page-break-inside:avoid;border:1px solid #ddd !important;margin-bottom:16px}
+  .db{display:block !important}
+  .dh{border-bottom:1px solid #eee !important}
+  .copy-btn,.copy-btn-dark,.copy-all-btn{display:none !important}
+  .hook-txt{padding-right:0 !important}
+  .cap-box,.htags{padding-right:12px !important}
+  .ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff !important}
+  .wrap{max-width:100%;padding:10px}
+  .header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="wrap">
+
+<div id="shareBanner" style="display:none" class="share-banner">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+  <span><strong>View Only</strong> — MsLawyerLady™ 60 Day Content Calendar · Shared by LeNina Hurdle</span>
+</div>
+
+<div class="header no-print">
+  <h1>MsLawyerLady™ — 60 Day Content Domination</h1>
+  <div class="sub">April 27 — June 25, 2026 · TikTok + Instagram + Facebook</div>
+  <div class="meta">
+    <span class="mp mp-t">@mslawyerlady TikTok</span>
+    <span class="mp mp-i">@mslawyerlady Instagram</span>
+    <span class="mp mp-f">Facebook</span>
+  </div>
+</div>
+
+<!-- Print-only header -->
+<div style="display:none" id="printHeader">
+  <h1 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;margin-bottom:4px">MsLawyerLady™ — 60 Day Content Domination</h1>
+  <p style="font-size:11px;color:#888;margin-bottom:16px">April 27 – June 25, 2026 · @mslawyerlady · Printed from content calendar</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">60</div><div class="stat-l">Days of Content</div></div>
+  <div class="stat"><div class="stat-n">3</div><div class="stat-l">Strategic Phases</div></div>
+  <div class="stat"><div class="stat-n">120+</div><div class="stat-l">Total Posts</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">Days Off</div></div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar no-print">
+  <div class="toolbar-row">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search posts, hooks, captions, tags…" oninput="applyFilters()">
+    </div>
+    <select class="fsel" id="pillarFilter" onchange="applyFilters()">
+      <option value="">All Pillars</option>
+    </select>
+    <select class="fsel" id="platformFilter" onchange="applyFilters()">
+      <option value="">All Platforms</option>
+      <option value="tik">TikTok Only</option>
+      <option value="ig">Instagram Only</option>
+      <option value="both">Both</option>
+    </select>
+    <span class="results-count" id="resultsCount"></span>
+  </div>
+  <div class="toolbar-row">
+    <button class="tbtn tbtn-export" onclick="exportCSV()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </button>
+    <button class="tbtn tbtn-print" onclick="window.print()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / PDF
+    </button>
+    <button class="tbtn tbtn-share" onclick="copyShareLink()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      Copy Share Link
+    </button>
+  </div>
+</div>
+
+<div class="nav no-print">
+  <button class="nb nb-all act" onclick="setPhase('all',this)">All 60 Days</button>
+  <button class="nb nb-1" onclick="setPhase('1',this)">Phase 1 — Humanize</button>
+  <button class="nb nb-2" onclick="setPhase('2',this)">Phase 2 — Authority</button>
+  <button class="nb nb-3" onclick="setPhase('3',this)">Phase 3 — Monetize</button>
+</div>
+
+<div id="root"></div>
+</div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const D=[
+  {d:1,date:"Sun Apr 27",ph:"1",wk:1,pillar:"Me vs Me",plat:"both",title:"Me vs Me — The Introduction",hook:"i recorded this when i thought nobody was listening 🖤",tik:"Play your Me vs Me audio. Film yourself getting ready or sitting in your car staring out the window. Text overlay builds slowly: 'Me vs Me. Day 1.' Do not explain it. Let the audio carry everything. The rawness IS the content.",ig:"Same video repurposed as Reel. Story: single black card with white text — 'me vs me. day 1. 🖤'",cap:"some battles nobody sees.\n\nbut i recorded every single one.\n\nthis is me vs me. 🖤",cta:"SHARE",tags:"#mevme #attorney #reallife #powerinplay #mslawyerlady #unfiltered #mindset #growth #selfawareness #lawyer #tampabay #girlboss #bosslady #authenticity #realtalk",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:2,date:"Mon Apr 28",ph:"1",wk:1,pillar:"Power Leak",plat:"both",title:"You Don't Have A Confidence Problem",hook:"you don't have a confidence problem. you have a power leak.",tik:"Talk directly to camera. Raw. No teleprompter energy. Point at yourself when you say 'you.' Pause after the hook for 2 full seconds. Let silence demonstrate control.",ig:"Carousel: Slide 1 is the hook. Slides 2-5 each name one power leak. Slide 6 is the CTA. Save rate will be very high.",cap:"the small habits are costing you more than you know.\n\nover-explaining.\nfilling silence.\nanswering questions nobody asked.\n\nyou think you're being helpful.\nyou're actually lowering your position. 🖤",cta:"POWER",tags:"#powerleak #attorney #mindset #selfawareness #powerinplay #mslawyerlady #confidence #realtalk #lawyer #personaldevelopment #growth #communication #bossmindset #unbothered #authority",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:3,date:"Tue Apr 29",ph:"1",wk:1,pillar:"Me vs Me",plat:"both",title:"Me vs Procrastination",hook:"i gave myself permission to be honest about this",tik:"Play Me vs Procrastination audio. Visual: you at your desk, phone in hand, staring at nothing. Completely real and unposed. Text overlay: 'me vs procrastination.'",ig:"Reel — same video. Story: the most powerful 15 second clip from the audio as an audiogram.",cap:"me vs procrastination.\n\ni won today.\nbarely.\n\nbut i won. 🖤",cta:"RESET",tags:"#procrastination #mevme #attorney #reallife #adhd #mindset #growth #mslawyerlady #powerinplay #selfawareness #discipline #consistency #realtalk #unbothered #lawyer",tt:"7:00 PM EST",it:"7:00 PM EST"},
+
+  {d:4,date:"Wed Apr 30",ph:"1",wk:1,pillar:"Perception",plat:"both",title:"You're Being Read Right Now",hook:"people aren't misunderstanding you. they're reading you.",tik:"Slow and deliberate delivery. Look directly into the lens. Do not break eye contact. The stillness is the power move itself.",ig:"Quote reel — bold text on dark background with your voice over it. This visual format drives saves.",cap:"your tone.\nyour timing.\nwhat you tolerate.\nwhat you correct.\n\nall of it communicates before you explain yourself.\n\nand right now — you're telling them more than you think. 👀",cta:"READ",tags:"#perception #attorney #powerinplay #mslawyerlady #mindset #communication #selfawareness #growth #realtalk #lawyer #authority #presence #unbothered #bossmindset #consciousness",tt:"6:00 PM EST",it:"5:00 PM EST"},
+
+  {d:5,date:"Thu May 1",ph:"1",wk:1,pillar:"Entertainment",plat:"tik",title:"What Your Defense Attorney Can't Tell You",hook:"what your defense attorney knows that they legally cannot tell you",tik:"Attorney authority mode. Lean in toward camera. Lower your voice slightly. Make it feel classified. Drop one wild but completely true legal fact. End with 'and now you know.'",ig:"Save this angle — turn it into a carousel this weekend instead.",cap:"this is not legal advice.\nbut this is the truth.\n\nand now you know. ⚖️",cta:"FOLLOW",tags:"#criminaldefense #attorney #legalfacts #mslawyerlady #lawtok #lawyer #legaltips #knowyourrights #realtalk #tampabay #florida #lawlife #legaladvice #courtroomdrama #justicematters",tt:"8:00 PM EST",it:"N/A"},
+
+  {d:6,date:"Fri May 2",ph:"1",wk:1,pillar:"Patterns",plat:"both",title:"It's Not Them. It's The Pattern.",hook:"if you keep ending up in the same situation — it's not them.",tik:"Start with a full pause before speaking. Then deliver the hook slowly and clearly. Let people feel called out. The pause before the words is what makes them lean in.",ig:"Reel with dark luxury visual. Caption goes deep on the pattern concept.",cap:"same type of people.\nsame conversations.\nsame outcomes.\n\ndifferent faces. same experience.\n\nat some point it stops being coincidence.\n\nit becomes pattern. 🖤",cta:"RESET",tags:"#patterns #selfawareness #attorney #mslawyerlady #powerinplay #mindset #growth #realtalk #personaldevelopment #unbothered #lawyer #consciousness #evolution #selfreflection #accountability",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:7,date:"Sat May 3",ph:"1",wk:1,pillar:"Me vs Me",plat:"both",title:"Me vs Fast Food",hook:"nobody talks about the small wars",tik:"Me vs Fast Food audio plays. Film yourself in your car — drive-through visible in background is perfect but optional. Real moment. Zero glam. The authenticity IS the content.",ig:"Same video. Weekend energy means more casual caption drives higher engagement.",cap:"me vs fast food.\n\nsome days the small wins are the big wins.\n\nwhat are you winning today? 🖤",cta:"SHARE",tags:"#mevme #selfcare #attorney #reallife #mslawyerlady #wellness #mindset #growth #consistency #realtalk #smallwins #discipline #bosslady #selfawareness #dailystruggle",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  {d:8,date:"Sun May 4",ph:"1",wk:2,pillar:"Power Leak",plat:"both",title:"The Silence Power Move",hook:"the most powerful thing you can do in most situations is say absolutely nothing",tik:"Deliver the hook then go completely silent on camera for 3 full seconds. Hold eye contact. Let the silence literally demonstrate the point. This is the most powerful format for this content.",ig:"Reel opening with quote card. Same message different format.",cap:"silence is not weakness.\n\nit's control.\n\nand most people cannot sit in it. 👀",cta:"POWER",tags:"#silence #powerleak #attorney #mslawyerlady #powerinplay #mindset #communication #authority #realtalk #lawyer #selfcontrol #emotionalintelligence #presence #unbothered #bossmindset",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:9,date:"Mon May 5",ph:"1",wk:2,pillar:"Entertainment",plat:"tik",title:"POV: You Just Got Arrested",hook:"POV: you just got arrested and you're about to make the worst mistake of your life",tik:"POV format. You are the attorney watching a client destroy their own case. Dramatic, entertaining, and educational at the same time. This format goes viral in the legal niche consistently.",ig:"Carousel version: 5 mistakes people make when arrested. Educational format that drives saves and shares.",cap:"what not to say.\nwhat not to do.\nand why it matters more than you think. ⚖️\n\nthis is not legal advice.",cta:"FOLLOW",tags:"#pov #arrested #criminaldefense #attorney #mslawyerlady #lawtok #lawyer #knowyourrights #legalfacts #realtalk #tampabay #florida #lawlife #justicematters #courtroomdrama",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:10,date:"Tue May 6",ph:"1",wk:2,pillar:"Emotional Control",plat:"both",title:"You Reacted. They Won.",hook:"the moment you react — you lose",tik:"Deliver fast. Then slow all the way down. The contrast between fast delivery and slow deliberate explanation creates a pattern interrupt that holds attention.",ig:"Reel with dark background. Single lines of text appear one at a time for maximum impact.",cap:"reacting is a choice.\nresponding is a skill.\n\nand right now — most people are choosing wrong\nin the moments that matter most. 🖤",cta:"CONTROL",tags:"#emotionalcontrol #attorney #mslawyerlady #powerinplay #mindset #selfawareness #growth #realtalk #emotionalintelligence #respond #react #lawyer #authority #unbothered #consciousness",tt:"7:00 PM EST",it:"7:00 PM EST"},
+
+  {d:11,date:"Wed May 7",ph:"1",wk:2,pillar:"Me vs Me",plat:"both",title:"Me vs Traffic",hook:"traffic taught me more about myself than therapy did",tik:"Me vs Traffic audio plays. Film yourself driving or sitting in traffic. No commentary needed beyond the text overlay. Real is the whole point.",ig:"Reel — relatable content in this category always drives shares over saves.",cap:"me vs traffic.\n\nhow you handle the small things\nis exactly how you handle the big ones.\n\n🖤",cta:"SHARE",tags:"#mevme #mindset #attorney #realtalk #mslawyerlady #selfawareness #growth #consistency #discipline #bosslady #reallife #dailylife #consciousness #personaldevelopment #tampabay",tt:"6:00 PM EST",it:"5:00 PM EST"},
+
+  {d:12,date:"Thu May 8",ph:"1",wk:2,pillar:"Perception",plat:"both",title:"You Don't Get Treated How You Feel",hook:"you don't get treated how you feel. you get treated how you're positioned.",tik:"Strong opener with a pause. Make direct eye contact with the lens. This content gets screenshot and reshared more than almost any other format.",ig:"Quote reel with dark luxury aesthetic. This becomes a shareable asset for your audience.",cap:"what you allow becomes the expectation.\nwhat you ignore becomes the standard.\nwhat you tolerate becomes your identity in that space.\n\nthis took me years to understand. 🖤",cta:"READ",tags:"#perception #positioning #attorney #mslawyerlady #powerinplay #mindset #selfworth #growth #realtalk #standards #boundaries #lawyer #authority #unbothered #consciousness",tt:"8:00 PM EST",it:"6:00 PM EST"},
+
+  {d:13,date:"Fri May 9",ph:"1",wk:2,pillar:"Entertainment",plat:"tik",title:"What Insurance Companies Don't Want You To Know",hook:"insurance companies are counting on you not knowing this",tik:"Lower your voice. Lean in toward camera. Make it feel like classified information you are sharing. Drop the most important fact last for maximum impact.",ig:"Carousel version for weekend posting — 5 things about personal injury claims.",cap:"they're hoping you don't ask the right questions.\n\nnow you know to ask them. ⚖️\n\nnot legal advice.",cta:"FOLLOW",tags:"#personalinjury #attorney #mslawyerlady #lawtok #lawyer #insurance #knowyourrights #legalfacts #realtalk #tampabay #florida #lawlife #justice #accidentattorney #compensation",tt:"7:00 PM EST",it:"N/A"},
+
+  {d:14,date:"Sat May 10",ph:"1",wk:2,pillar:"Behind The Power",plat:"both",title:"What Attorney Life Actually Looks Like",hook:"nobody shows you what being a lawyer actually looks like",tik:"Behind the scenes. Your desk, your car, your morning. Real attorney life without the performance. Authenticity here builds deeper trust than any polished content.",ig:"Stories series all day — morning routine as an attorney building an empire.",cap:"the meetings.\nthe deadlines.\nthe decisions at midnight.\n\nand still showing up. 🖤\n\nthis is what building actually looks like.",cta:"FOLLOW",tags:"#attorneylife #behindthescenes #lawyer #mslawyerlady #realtalk #tampabay #florida #lawlife #girlboss #bosslady #entrepreneurlife #hustleculture #mindset #growth #authenticity",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  {d:15,date:"Sun May 11",ph:"1",wk:3,pillar:"Power Leak",plat:"both",title:"Stop Needing To Be Understood",hook:"one of the biggest power leaks? needing to be understood.",tik:"Confessional tone. Like you figured this out the hard way and you are sharing something valuable. This content gets the most saves of any power leak format.",ig:"Reel — this one drives the highest share rate of week 3.",cap:"you over-explain.\nyou repeat yourself.\nyou try to make people get it.\n\nbut the truth is —\npeople committed to misunderstanding you will.\n\npower isn't convincing.\npower is deciding what doesn't require explanation. 🖤",cta:"DECIDE",tags:"#powerleak #attorney #mslawyerlady #powerinplay #mindset #selfawareness #growth #realtalk #communication #authority #unbothered #lawyer #consciousness #personaldevelopment #boundaries",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:16,date:"Mon May 12",ph:"1",wk:3,pillar:"Entertainment",plat:"tik",title:"The Handshake Deal That Cost Everything",hook:"a handshake deal just cost someone everything. here's what actually happened.",tik:"Storytelling mode. Real case energy without any client identifying details. Keep them guessing what happened until the very end. End with the lesson.",ig:"Carousel: 5 things that must be in writing. Business owner audience will save and share this heavily.",cap:"verbal agreements are not contracts.\n\nlearn this before it costs you. ⚖️\n\nnot legal advice.",cta:"FOLLOW",tags:"#businesslaw #attorney #mslawyerlady #lawtok #lawyer #entrepreneur #businessowner #contracts #legalfacts #realtalk #tampabay #florida #corporatelaw #businessprotection #knowyourrights",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:17,date:"Tue May 13",ph:"1",wk:3,pillar:"Me vs Me",plat:"both",title:"Me vs Myself — The Hardest One",hook:"the hardest person i've ever had to face is me",tik:"Your most vulnerable Me vs Me audio goes here. Film yourself in a completely quiet, still moment. This one creates the deepest emotional connection with your audience.",ig:"Reel. This drives the most follows of any Me vs Me post in the series.",cap:"me vs me.\n\nno opponent has ever been tougher.\n\nand no win has ever felt better. 🖤",cta:"SHARE",tags:"#mevme #selfawareness #attorney #realtalk #mslawyerlady #mindset #growth #discipline #consistency #personaldevelopment #selflove #consciousness #evolution #bosslady #authenticity",tt:"7:00 PM EST",it:"7:00 PM EST"},
+
+  {d:18,date:"Wed May 14",ph:"1",wk:3,pillar:"Patterns",plat:"both",title:"You Know Better. So Why?",hook:"knowing better and doing better are two completely different skills",tik:"Pause after the hook. Let them sit in the discomfort of recognizing themselves. Then continue. The pause is the hook within the hook.",ig:"Reel with dark luxury visual. This one gets screenshot and reshared constantly.",cap:"you know what you should be doing.\n\nso why aren't you doing it?\n\nthat gap — between knowing and doing —\nthat's where the real work is. 🖤",cta:"RESET",tags:"#patterns #mindset #attorney #mslawyerlady #powerinplay #selfawareness #growth #realtalk #personaldevelopment #discipline #consistency #accountability #consciousness #evolution #unbothered",tt:"6:00 PM EST",it:"5:00 PM EST"},
+
+  {d:19,date:"Thu May 15",ph:"1",wk:3,pillar:"Entertainment",plat:"tik",title:"What Happens In A Deposition",hook:"most people have no idea what happens in a deposition. let me change that.",tik:"Educational but with personality. Make it feel like you are letting them into a world they never had access to before. The exclusivity of the information is the hook.",ig:"Carousel deep dive. Longer format works well on Instagram for this topic.",cap:"knowledge is protection.\n\nand now you have it. ⚖️\n\nnot legal advice.",cta:"FOLLOW",tags:"#deposition #attorney #mslawyerlady #lawtok #lawyer #legalfacts #knowyourrights #realtalk #tampabay #florida #lawlife #litigation #courtroomdrama #legaladvice #justicematters",tt:"8:00 PM EST",it:"N/A"},
+
+  {d:20,date:"Fri May 16",ph:"1",wk:3,pillar:"Emotional Control",plat:"both",title:"The Right Thing To Say — After The Moment Passes",hook:"the reason you think of the right thing to say after — is because you lost regulation in the moment",tik:"Slow and deliberate delivery. Make them feel seen without feeling shamed. This is the most relatable emotional control content you can make.",ig:"Reel — this drives the most comments of week 3 because everyone has experienced this exact feeling.",cap:"you lose control.\nyou react.\nthen later you replay it.\n\nthat's not a personality problem.\nthat's a skill problem.\n\nand skills can be learned. 🖤",cta:"CONTROL",tags:"#emotionalcontrol #attorney #mslawyerlady #powerinplay #mindset #selfawareness #growth #realtalk #emotionalintelligence #communication #lawyer #authority #consciousness #personaldevelopment #regulation",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:21,date:"Sat May 17",ph:"1",wk:3,pillar:"Behind The Power",plat:"both",title:"The Real Reset",hook:"what a real reset looks like when you're building something serious",tik:"Lifestyle content. Your Saturday. Real and unposed. Luxury but never performative. People need to see the human behind the attorney.",ig:"Stories takeover all day — Saturday behind the scenes of your reset day.",cap:"the reset is part of the work.\n\nnever forget that. 🖤",cta:"FOLLOW",tags:"#weekendreset #attorney #mslawyerlady #selfcare #realtalk #tampabay #florida #bosslady #mindset #lifestyle #luxury #authenticity #girlboss #attorneylife #balance",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  {d:22,date:"Sun May 18",ph:"1",wk:4,pillar:"Power Leak",plat:"both",title:"Chasing Clarity Is Costing You",hook:"chasing clarity is one of the most expensive things you can do",tik:"Attorney strategic angle. Make it feel like expensive advice they are getting for free. Business owner audience responds strongly to this framing.",ig:"Reel — business owner and entrepreneur audience will save this heavily.",cap:"clarity comes from commitment.\nnot the other way around.\n\nstop waiting to be ready.\nstart moving and let clarity find you. 🖤",cta:"POWER",tags:"#clarity #powerleak #attorney #mslawyerlady #powerinplay #mindset #entrepreneur #growth #realtalk #decision #action #lawyer #authority #consciousness #personaldevelopment",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:23,date:"Mon May 19",ph:"1",wk:4,pillar:"Entertainment",plat:"tik",title:"What A Retainer Actually Means",hook:"let me tell you what a retainer actually is and why every business needs one",tik:"Business owner targeting. Authoritative but accessible. This quietly drives Hurdle Law corporate inquiries without being a commercial. Education is the best marketing.",ig:"Carousel: What every business owner needs to know about legal protection.",cap:"protection is not expensive.\n\nthe lawsuit is. ⚖️\n\nnot legal advice.",cta:"FOLLOW",tags:"#corporatelaw #businesslaw #attorney #mslawyerlady #lawtok #lawyer #entrepreneur #businessowner #legalprotection #retainer #realtalk #tampabay #florida #smallbusiness #legaladvice",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:24,date:"Tue May 20",ph:"1",wk:4,pillar:"Perception",plat:"both",title:"Your Energy Walks In Before You Do",hook:"you've been sending a message you didn't mean to send",tik:"Conversational. Lean in slightly like you are telling them something important they missed. This content drives profile visits more than almost any other.",ig:"Quote reel with luxury aesthetic. Dark background with gold text. Drives saves and profile visits.",cap:"your energy walks in before you do.\n\nand stays after you leave.\n\nmake sure it's saying what you actually mean. 🖤",cta:"READ",tags:"#perception #energy #attorney #mslawyerlady #powerinplay #mindset #presence #selfawareness #growth #realtalk #communication #authority #consciousness #personaldevelopment #unbothered",tt:"7:00 PM EST",it:"7:00 PM EST"},
+
+  {d:25,date:"Wed May 21",ph:"1",wk:4,pillar:"Me vs Me",plat:"both",title:"Me vs The Old Version",hook:"the scariest opponent is who you used to be",tik:"Most powerful Me vs Me in the entire series. Identity shift angle. This is the emotional bridge that carries the audience from Phase 1 into Phase 2.",ig:"Reel. This becomes one of your three pinned posts on Instagram.",cap:"me vs the old version.\n\nsome days she still shows up.\n\nbut i know who wins now. 🖤",cta:"SHIFT",tags:"#mevme #identityshift #attorney #realtalk #mslawyerlady #mindset #growth #evolution #personaldevelopment #selfawareness #discipline #consistency #bosslady #consciousness #powerinplay",tt:"6:00 PM EST",it:"5:00 PM EST"},
+
+  {d:26,date:"Thu May 22",ph:"1",wk:4,pillar:"Entertainment",plat:"tik",title:"DUI — The First 24 Hours",hook:"if someone you love gets a DUI — the first 24 hours are everything",tik:"Urgent energy. Make them feel like they need to screenshot this and send it to someone they know. Information that feels urgent converts to follows and saves.",ig:"Carousel — this is also your DUI Hackbook lead magnet angle. Drive to link in bio.",cap:"time is the variable nobody talks about.\n\nknow it before you need it. ⚖️\n\nnot legal advice.",cta:"FOLLOW",tags:"#dui #attorney #mslawyerlady #lawtok #lawyer #legalfacts #knowyourrights #realtalk #tampabay #florida #criminaldefense #lawlife #legaladvice #drivinglaws #justicematters",tt:"8:00 PM EST",it:"N/A"},
+
+  {d:27,date:"Fri May 23",ph:"1",wk:4,pillar:"Patterns",plat:"both",title:"The Pattern Nobody Has Named Yet",hook:"there's a pattern running your life right now that you haven't named yet",tik:"Slow and intentional. Make them stop scrolling and actually think. The best content in this pillar makes the audience uncomfortable in a productive way.",ig:"Reel — this drives saves more than any other format this month.",cap:"unnamed patterns run on autopilot.\n\nname it.\nown it.\nthen change it.\n\nin that order. 🖤",cta:"RESET",tags:"#patterns #selfawareness #attorney #mslawyerlady #powerinplay #mindset #growth #realtalk #personaldevelopment #consciousness #evolution #accountability #discipline #unbothered #lawyer",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:28,date:"Sat May 24",ph:"1",wk:4,pillar:"Behind The Power",plat:"both",title:"Month One — What Actually Changed",hook:"one month in. here's what actually shifted.",tik:"Reflective and real. Building the emotional relationship with your audience before Phase 2 authority content hits. This post sets up everything that comes next.",ig:"Carousel: What I learned in month one of rebuilding everything. Personal and strategic.",cap:"growth is not always loud.\n\nsometimes it's just showing up\nwhen you don't feel like it.\n\nand doing it anyway. 🖤",cta:"FOLLOW",tags:"#monthone #growth #attorney #mslawyerlady #realtalk #mindset #consistency #discipline #bosslady #authenticity #evolution #selfawareness #tampabay #powerinplay #attorneylife",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  // PHASE 2
+  {d:29,date:"Sun May 25",ph:"2",wk:5,pillar:"Power In Play Tease",plat:"both",title:"Something Is Coming",hook:"i've been building something. and i'm almost ready to show you.",tik:"Mysterious energy. Do not reveal what it is. Silence and eye contact. Let curiosity do all the work.",ig:"Story: single black card, white text — 'something is coming. 🖤' — nothing else.",cap:"i've been quiet about this for a reason.\n\nbut it's almost time.\n\nstay close. 🖤",cta:"FOLLOW",tags:"#comingsoon #powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #mysterious #announcement #lawyer #tampabay #powercoach #authority #consciousness #evolution",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:30,date:"Mon May 26",ph:"2",wk:5,pillar:"Authority",plat:"both",title:"Who Loses A Negotiation In 60 Seconds",hook:"after years in courtrooms i can tell who's going to lose a negotiation in the first 60 seconds",tik:"Full attorney authority. Strategic and precise. Make them feel like they are getting insider access that costs thousands in a consult.",ig:"Carousel: 5 negotiation tells attorneys see constantly. Business audience saves this heavily.",cap:"the tells are always the same.\n\nand now you know what to look for. 🖤⚖️",cta:"POWER",tags:"#negotiation #attorney #mslawyerlady #powerinplay #lawyer #business #entrepreneur #realtalk #authority #mindset #strategy #communication #bossmindset #lawlife #courtroom",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:35,date:"Sat May 31",ph:"2",wk:5,pillar:"Decision Making",plat:"both",title:"The Decision That Changed The Trajectory",hook:"i made one decision that changed the entire trajectory. here's what it was.",tik:"Personal and real. Entrepreneurial energy. This creates the deepest connection between your story and your audience's aspiration.",ig:"Reel — save rate will be the highest of week 5.",cap:"the decision wasn't the hard part.\n\nthe commitment to it was.\n\n🖤",cta:"SHIFT",tags:"#decision #attorney #mslawyerlady #powerinplay #mindset #growth #realtalk #entrepreneur #bosslady #evolution #consciousness #selftrust #authority #lawyer #tampabay",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  {d:36,date:"Sun Jun 1",ph:"2",wk:6,pillar:"Authority",plat:"both",title:"What Pressure Actually Reveals",hook:"pressure doesn't build character. it reveals it.",tik:"Slow delivery. Eye contact. Attorney authority. This is one of the most shareable lines in your entire content system.",ig:"Quote reel — dark luxury aesthetic. Gold text on black. This becomes a saved graphic for thousands.",cap:"i've watched people under pressure in courtrooms\nfor years.\n\nwhat i've seen cannot be unlearned.\n\nand i'm going to start teaching it. 🖤",cta:"POWER",tags:"#pressure #attorney #mslawyerlady #powerinplay #mindset #authority #realtalk #lawyer #courtroom #growth #selfawareness #consciousness #bossmindset #evolution #character",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:42,date:"Sat Jun 7",ph:"2",wk:6,pillar:"Power In Play Tease",plat:"both",title:"Power In Play — First Name Drop",hook:"i created something for people who are done moving incorrectly in situations that matter",tik:"First real mention of Power In Play by name. Do not pitch it. Just name it and let curiosity and six weeks of trust do the work.",ig:"Story: Power In Play™ text reveal. Black background. Gold text. Nothing else.",cap:"Power In Play™.\n\nmore soon. 🖤",cta:"FOLLOW",tags:"#powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #comingsoon #powercoach #lawyer #authority #consciousness #evolution #selfawareness #bossmindset #announcement",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:43,date:"Sun Jun 8",ph:"2",wk:7,pillar:"Authority",plat:"both",title:"What I See That Most Coaches Never Will",hook:"i see things in people's behavior that most coaches will never tell you — because they've never seen what i've seen",tik:"This is your positioning post. Full authority. Make it land completely. This is the content that separates MsLawyerLady from every other personal development creator.",ig:"Reel — this becomes a pinned post. One of the three most important posts on your profile.",cap:"courtrooms showed me everything.\n\nhow people move under pressure.\nhow they make decisions when everything is at stake.\nhow small mistakes become big consequences.\n\nnow i teach it.\n\n🖤⚖️",cta:"POWER",tags:"#attorney #mslawyerlady #powerinplay #authority #mindset #realtalk #lawyer #powercoach #consciousness #evolution #selfawareness #bossmindset #courtroom #lawlife #tampabay",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:49,date:"Sat Jun 14",ph:"2",wk:8,pillar:"Bridge",plat:"both",title:"Phase 2 Close — What's Next",hook:"i've been building in public for 7 weeks. here's what's coming next.",tik:"Bridge post. Connect the audience emotionally to what is about to happen in Phase 3. Make them feel like insiders.",ig:"Carousel: The journey so far and what is next. Sets up Phase 3 perfectly.",cap:"7 weeks.\n\nyou've been watching me build.\n\nnow watch what happens next. 🖤",cta:"FOLLOW",tags:"#journey #attorney #mslawyerlady #powerinplay #mindset #growth #realtalk #comingsoon #powercoach #lawyer #authority #consciousness #evolution #announcement #bossmindset",tt:"12:00 PM EST",it:"11:00 AM EST"},
+
+  // PHASE 3
+  {d:50,date:"Sun Jun 15",ph:"3",wk:9,pillar:"Power In Play Launch",plat:"both",title:"Power In Play™ — The Reveal",hook:"i built the thing i needed when i was moving incorrectly and didn't know it",tik:"Launch energy but real — not a commercial. Tell the story of why you built Power In Play. The personal story is the most powerful sales tool you have.",ig:"Reel plus full story series. Link in bio goes live today.",cap:"Power In Play™.\n\nfor people who are done moving incorrectly\nin situations where the stakes are real.\n\nthis is what i built.\n\nlink in bio. 🖤",cta:"POWER",tags:"#powerinplay #launch #attorney #mslawyerlady #mindset #growth #realtalk #powercoach #lawyer #authority #consciousness #evolution #selfawareness #bossmindset #announcement",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:51,date:"Mon Jun 16",ph:"3",wk:9,pillar:"Power Leak Audit",plat:"both",title:"The $27 That Changes Everything",hook:"i built an AI that identifies exactly where you're giving away your power",tik:"Introduce the Power Leak Audit. Lead with the problem it solves, not the product itself. The AI angle is the curiosity hook.",ig:"Carousel: What is a power leak audit and why you need one. Drive to link in bio.",cap:"15 questions.\n\nand it will show you exactly where\nyou've been giving away control.\n\n$27. link in bio. 🖤",cta:"POWER",tags:"#powerleak #powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #powercoach #lawyer #authority #ai #consciousness #selfawareness #announcement #bossmindset",tt:"9:00 PM EST",it:"12:00 PM EST"},
+
+  {d:55,date:"Fri Jun 20",ph:"3",wk:9,pillar:"Social Proof",plat:"both",title:"What Power In Play Actually Does",hook:"this is not a course. let me show you what it actually is.",tik:"Explain the environment not the curriculum. Make them feel what it would be like to be inside Power In Play. Atmosphere sells better than features.",ig:"Carousel: What Power In Play is and what it is not. Clear differentiation from every other coaching program.",cap:"not a course.\nnot a podcast.\nnot motivation.\n\na controlled environment\nwhere you learn to move correctly\nwhen it actually matters.\n\nlink in bio. 🖤",cta:"POWER",tags:"#powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #powercoach #lawyer #authority #consciousness #evolution #selfawareness #bossmindset #coaching #announcement",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:59,date:"Tue Jun 24",ph:"3",wk:10,pillar:"AI LeNina Tease",plat:"both",title:"AI LeNina™ — Coming Soon",hook:"what if you had an attorney in your corner 24 hours a day",tik:"Pure mystery. Do not over-explain. Plant the seed and let it grow. The less you say the more they want to know.",ig:"Story only: 'AI LeNina™ is coming. 🖤' — black card, gold text, nothing else.",cap:"something i built that nobody else has.\n\nand it's almost here.\n\n🖤",cta:"FOLLOW",tags:"#ailenina #powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #ai #powercoach #lawyer #authority #consciousness #comingsoon #announcement #future",tt:"7:00 PM EST",it:"6:00 PM EST"},
+
+  {d:60,date:"Wed Jun 25",ph:"3",wk:10,pillar:"Power In Play",plat:"both",title:"Day 60 — This Is Just The Beginning",hook:"60 days ago i decided to stop being quiet about everything i know",tik:"Reflective. Powerful. Emotional. Set up the next chapter without revealing it. Make them feel like they have been part of something important — because they have.",ig:"This becomes a landmark pinned post on your profile permanently.",cap:"60 days.\n\nthis was never the destination.\n\nit was just the beginning. 🖤\n\nPower In Play™ — link in bio.",cta:"POWER",tags:"#day60 #powerinplay #attorney #mslawyerlady #mindset #growth #realtalk #powercoach #lawyer #authority #consciousness #evolution #journey #bosslady #announcement",tt:"7:00 PM EST",it:"6:00 PM EST"}
+];
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+let activePhase = 'all';
+let searchQuery = '';
+let pillarFilter = '';
+let platformFilter = '';
+const isShare = new URLSearchParams(window.location.search).get('share') === '1';
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+(function init(){
+  // Share mode
+  if(isShare){
+    document.getElementById('shareBanner').style.display = 'flex';
+  }
+  // Populate pillar filter
+  const pillars = [...new Set(D.map(d=>d.pillar))].sort();
+  const sel = document.getElementById('pillarFilter');
+  pillars.forEach(p=>{
+    const o = document.createElement('option');
+    o.value = p; o.textContent = p;
+    sel.appendChild(o);
+  });
+  render();
+})();
+
+// ─── PHASE NAV ─────────────────────────────────────────────────────────────
+function setPhase(p, btn){
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  btn.classList.add('act');
+  activePhase = p;
+  render();
+}
+
+// ─── FILTERS ───────────────────────────────────────────────────────────────
+function applyFilters(){
+  searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+  pillarFilter = document.getElementById('pillarFilter').value;
+  platformFilter = document.getElementById('platformFilter').value;
+  render();
+}
+
+function matchesFilters(d){
+  if(pillarFilter && d.pillar !== pillarFilter) return false;
+  if(platformFilter && d.plat !== platformFilter) return false;
+  if(searchQuery){
+    const haystack = [d.title,d.hook,d.cap,d.tags,d.pillar,d.date,d.tik,d.ig].join(' ').toLowerCase();
+    if(!haystack.includes(searchQuery)) return false;
+  }
+  return true;
+}
+
+// ─── RENDER ────────────────────────────────────────────────────────────────
+function render(){
+  const root = document.getElementById('root');
+  const phInfo = {
+    '1':{label:'Phase 1 — Humanize & Build Trust',sub:'Weeks 1–4 · April 27 – May 24 · Me vs Me vault content drops. Power Leaks educate. Entertainment entertains. No offers mentioned. Just personality, value, and trust. Make them fall in love before they know what you sell.',cls:'ph-1'},
+    '2':{label:'Phase 2 — Build Authority',sub:'Weeks 5–8 · May 25 – June 14 · Attorney expertise at full power. First Power In Play name drops. Business and corporate content quietly drives Hurdle Law leads. Audience is warm and watching.',cls:'ph-2'},
+    '3':{label:'Phase 3 — Monetize & Convert',sub:'Weeks 9–10 · June 15 – June 25 · Power In Play opens. Power Leak Audit launches at $27. AI LeNina teased. Every post drives to the funnel. Content becomes cash.',cls:'ph-3'}
+  };
+
+  let allFiltered = D.filter(d=>{
+    if(activePhase !== 'all' && d.ph !== activePhase) return false;
+    return matchesFilters(d);
+  });
+
+  // Update results count
+  const countEl = document.getElementById('resultsCount');
+  if(searchQuery || pillarFilter || platformFilter){
+    countEl.textContent = `${allFiltered.length} of ${D.length} posts`;
+  } else {
+    countEl.textContent = '';
+  }
+
+  if(!allFiltered.length){
+    root.innerHTML = `<div class="no-results"><strong>No posts found</strong>Try a different search or filter combination.</div>`;
+    return;
+  }
+
+  let html = '';
+  const phases = activePhase === 'all' ? ['1','2','3'] : [activePhase];
+  phases.forEach(ph=>{
+    const info = phInfo[ph];
+    const pDays = allFiltered.filter(d=>d.ph===ph);
+    if(!pDays.length) return;
+    html += `<div class="ph ${info.cls}"><div class="ph-title">${info.label}</div><div class="ph-sub">${info.sub}</div></div>`;
+    const weeks = [...new Set(pDays.map(d=>d.wk))];
+    weeks.forEach(w=>{
+      const wDays = pDays.filter(d=>d.wk===w);
+      html += `<div class="wk"><div class="wk-label">Week ${w}</div>`;
+      wDays.forEach(d=>{
+        const pb = d.plat==='tik'?'<span class="pb pb-t">TikTok</span>':d.plat==='ig'?'<span class="pb pb-i">IG</span>':'<span class="pb pb-b">Both</span>';
+        const capEsc = escAttr(d.cap);
+        const hookEsc = escAttr('"'+d.hook+'"');
+        const tagsEsc = escAttr(d.tags);
+        const allEsc = escAttr(buildFullBrief(d));
+        html += `<div class="dc" id="dc-${d.d}">
+          <div class="dh" onclick="tog(${d.d})">
+            <div class="dn">${d.d}</div>
+            <div><div class="dd">${d.date}</div></div>
+            <div class="dt">${d.title}</div>
+            <div class="pb-row">${pb}<span class="pt">${d.pillar}</span></div>
+            <div class="ei" id="ei-${d.d}">▼</div>
+          </div>
+          <div class="db" id="db-${d.d}">
+            <div class="hook-box">
+              <div class="hook-lbl">Hook — First 3 Seconds</div>
+              <div class="hook-txt">"${d.hook}"</div>
+              <button class="copy-btn" onclick="copyText(${hookEsc},this)">Copy Hook</button>
+            </div>
+            <div class="cgrid">
+              <div class="cb"><div class="cb-l">TikTok Direction</div><div class="cb-t">${d.tik}</div></div>
+              <div class="cb"><div class="cb-l">Instagram Direction</div><div class="cb-t">${d.ig}</div></div>
+            </div>
+            <div class="cb-l" style="margin-bottom:6px">Caption</div>
+            <div class="cap-box">${d.cap}<button class="copy-btn-dark" onclick="copyText(${capEsc},this)">Copy Caption</button></div>
+            <div class="cta-row"><div class="cta-l">CTA — Comment</div><div class="cta-w">${d.cta}</div></div>
+            <div class="htags">${d.tags}<button class="copy-btn-dark" onclick="copyText(${tagsEsc},this)" style="top:0">Copy Tags</button></div>
+            <div class="times"><div class="tc">TikTok: ${d.tt}</div><div class="tc">Instagram: ${d.it}</div></div>
+            <div class="copy-all-row">
+              <button class="copy-all-btn" onclick="copyText(${allEsc},this)">📋 Copy Full Post Brief</button>
+            </div>
+          </div></div>`;
+      });
+      html += '</div>';
+    });
+  });
+  root.innerHTML = html;
+}
+
+// ─── TOGGLE ────────────────────────────────────────────────────────────────
+function tog(id){
+  const b = document.getElementById('db-'+id);
+  const e = document.getElementById('ei-'+id);
+  const open = b.classList.contains('open');
+  b.classList.toggle('open',!open);
+  e.style.transform = open ? '' : 'rotate(180deg)';
+}
+
+// ─── COPY ──────────────────────────────────────────────────────────────────
+function copyText(text, btn){
+  const orig = btn.textContent;
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>flashCopy(btn,orig));
+  } else {
+    // Fallback for non-HTTPS
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); flashCopy(btn,orig); }
+    catch(e){ showToast('Copy failed — try hosting on HTTPS'); }
+    document.body.removeChild(ta);
+  }
+}
+
+function flashCopy(btn, orig){
+  btn.textContent = '✓ Copied';
+  btn.classList.add('copied');
+  showToast('Copied to clipboard');
+  setTimeout(()=>{ btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+}
+
+function buildFullBrief(d){
+  const platLabel = d.plat==='tik'?'TikTok Only':d.plat==='ig'?'Instagram Only':'TikTok + Instagram';
+  return `DAY ${d.d} — ${d.date.toUpperCase()}
+TITLE: ${d.title}
+PILLAR: ${d.pillar} | PLATFORM: ${platLabel}
+
+🎯 HOOK (First 3 Seconds)
+"${d.hook}"
+
+🎬 TIKTOK DIRECTION
+${d.tik}
+
+📱 INSTAGRAM DIRECTION
+${d.ig}
+
+📝 CAPTION
+${d.cap}
+
+💬 CTA: Comment "${d.cta}"
+
+🏷 HASHTAGS
+${d.tags}
+
+⏰ POST TIMES
+TikTok: ${d.tt}
+Instagram: ${d.it}`;
+}
+
+// ─── SHARE LINK ────────────────────────────────────────────────────────────
+function copyShareLink(){
+  const url = window.location.href.split('?')[0] + '?share=1';
+  copyText(url, {
+    textContent:'',
+    classList:{add:()=>{},remove:()=>{}},
+    get textContent(){ return ''; },
+    set textContent(v){}
+  });
+  showToast('Share link copied — anyone with this URL sees View Only mode');
+}
+
+// ─── CSV EXPORT ────────────────────────────────────────────────────────────
+function exportCSV(){
+  const headers = ['Day','Date','Phase','Week','Pillar','Platform','Title','Hook','TikTok Direction','Instagram Direction','Caption','CTA','Tags','TikTok Time','Instagram Time'];
+  const rows = D.map(d=>[
+    d.d, d.date, 'Phase '+d.ph, 'Week '+d.wk,
+    d.pillar,
+    d.plat==='tik'?'TikTok Only':d.plat==='ig'?'Instagram Only':'Both',
+    d.title, d.hook, d.tik, d.ig,
+    d.cap.replace(/\n/g,' / '),
+    d.cta, d.tags, d.tt, d.it
+  ]);
+  const csv = [headers, ...rows].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'MsLawyerLady_60Day_ContentCalendar.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('CSV exported — ' + D.length + ' posts');
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ─── UTILS ─────────────────────────────────────────────────────────────────
+function escAttr(str){
+  return '`' + str.replace(/`/g,'\\`').replace(/\$/g,'\\$') + '`';
+}
+</script>
+</body>
+</html>
